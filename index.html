@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لمو شات | Lamo Chat</title>
+<meta name="description" content="لمو شات: سولف مع أشخاص جدد بشكل عشوائي، بدون تسجيل، باسم مستعار وبس. فيه ألعاب XO وحجر ورقة مقص وتحدي المعلومات.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b5cf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<section id="welcome" class="scr">
+  <div class="top"><div class="logo"><span class="orb"></span>لمو شات <small>Lamo Chat</small></div><span class="sp"></span><button class="btn" id="adm0" hidden>الإدارة</button></div>
+  <div class="hero"><div class="card">
+    <h1>أهلاً في <span class="g">لمو شات</span></h1>
+    <p class="mut">تعرّف على أشخاص جدد وسولف معهم مباشرة. بدون تسجيل، بدون حساب، اسم مستعار وبس.</p>
+    <input type="text" id="nick" maxlength="20" placeholder="اكتب اسمك المستعار" autocomplete="off">
+    <p class="mut">اهتماماتك (اختياري)، نحاول نوصلك بشخص يشاركك إياها:</p>
+    <div class="chips" id="tags"></div>
+    <label class="ck"><input type="checkbox" id="age"><span>أؤكد أن عمري ١٨ سنة أو أكثر، وألتزم بالاحترام وعدم الإساءة.</span></label>
+    <p class="err" id="werr"></p>
+    <button class="btn p" id="go">ابدأ الدردشة</button>
+    <p class="mut">لا نحفظ محتوى المحادثات. لا تشارك معلومات شخصية مع أحد.</p>
+  </div></div>
+</section>
+
+<section id="chat" class="scr" hidden>
+  <div class="top"><div class="logo"><span class="orb"></span>لمو شات</div><span class="sp"></span>
+    <span class="pill"><span class="dot" id="cdot"></span><span id="ctxt">جاري الاتصال</span></span>
+    <span class="pill">المتصلون <b id="cnt">0</b></span>
+    <button class="btn" id="snb" title="صوت الرسائل">🔔</button>
+    <button class="btn" id="adm1" hidden>الإدارة</button></div>
+  <div id="nb" hidden></div>
+  <div id="bar" data-s="chat ended"><span class="dot" id="pdot"></span><span id="pname"></span><span class="mut" id="pst"></span></div>
+  <div id="msgs">
+    <div class="hero" data-s="idle" style="background:none"><div class="card" style="text-align:center">
+      <h1 class="g">جاهز؟</h1><p class="mut">اضغط وبنوصلك بشخص عشوائي الحين.</p>
+      <button class="btn p" id="start">ابدأ المحادثة</button></div></div>
+    <div data-s="search" class="searching"><div class="spin"></div><p class="mut">نبحث لك عن شخص يسولف معك…</p></div>
+  </div>
+  <div id="gm" hidden><div id="gt"></div><div id="gb"></div></div>
+  <form id="f"><input type="text" id="in" maxlength="1000" placeholder="اكتب رسالتك…" autocomplete="off" disabled><button class="btn p" id="snd" disabled>إرسال</button></form>
+  <div id="acts">
+    <button class="btn p" id="nx" data-s="search chat ended">التالي ⏭</button>
+    <button class="btn" id="en" data-s="search chat ended">إنهاء</button>
+    <button class="btn" id="gmb" data-s="chat">🎮 ألعاب</button>
+    <button class="btn d" id="rpb" data-s="chat">إبلاغ</button>
+  </div>
+</section>
+
+<section id="admin" class="scr" hidden>
+  <div class="top"><b>لوحة إدارة لمو شات</b><span class="sp"></span><button class="btn" id="back">رجوع</button></div>
+  <div class="pad">
+    <div id="alogin" class="card">
+      <b>دخول الإدارة</b>
+      <input type="password" id="apw" placeholder="كلمة مرور الإدارة" autocomplete="current-password">
+      <p class="err" id="aerr"></p>
+      <button class="btn p" id="alog">دخول</button>
+    </div>
+    <div id="apanel" hidden>
+      <div class="grid" id="st"></div>
+      <h3>البلاغات</h3><div id="rep"></div>
+      <h3>المحظورون</h3><div id="ban"></div>
+      <h3>إعدادات المنصة</h3>
+      <div class="row" id="sset">
+        <label class="ck"><input type="checkbox" id="s_pause"><span>إيقاف المنصة مؤقتاً (صيانة)</span></label>
+        <label class="ck"><input type="checkbox" id="s_links"><span>منع الروابط في الرسائل (حماية من السبام)</span></label>
+        <label>أقصى طول للرسالة<input type="number" id="s_len" min="50" max="1000" value="400"></label>
+        <label>إشعار يظهر للجميع<input type="text" id="s_note" maxlength="140"></label>
+        <button class="btn p" id="s_save">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blocked" class="scr" hidden>
+  <div class="hero"><div class="card" style="text-align:center"><h1>تم حظرك</h1><p class="mut">تم منعك من استخدام لمو شات بسبب مخالفة قواعد الاحترام.</p></div></div>
+</section>
+
+<div id="rp" hidden><div class="card">
+  <b>إبلاغ عن المستخدم</b>
+  <select id="rr"><option>إساءة أو ألفاظ نابية</option><option>رسائل مزعجة (سبام)</option><option>محتوى غير لائق</option><option>تحرش أو تهديد</option><option>شك أنه قاصر</option></select>
+  <p class="mut">يُرسل للإدارة سبب البلاغ وآخر رسائل المحادثة فقط.</p>
+  <button class="btn p" id="rsend">إرسال البلاغ</button><button class="btn" id="rcancel">إلغاء</button>
+</div></div>
+<div id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
